@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f7f7;
+  --foreground: #1a1a1a;
+  --foreground-hero-overlay: rgba(247, 247, 247, 70%);
+  --primary: #126eba;
+  --primary-hover: #3298eb;
+  --primary-content: #f7f7f7;
+  --primary-rgba: rgba(19, 112, 187, 0.33);
+  --secondary: #0be490;
+  --bg-neutral-100: #fcfcfc;
+  --bg-neutral-200: #f7f7f7;
+  --bg-neutral-300: #f2f2f2;
+  --bg-neutral-400: #e8e8e8;
+  --bg-neutral-500: #e3e3e3;
+  --bg-neutral-600: #d1d1d1;
+  --text-neutral: #686f73;
+  --text-negative: #efefef;
+  --star-rating: #f59700;
+  color-scheme: light;
+
+    /* Swiper Variables */
+  --swiper-pagination-color: #3298eb;
+  --swiper-pagination-bullet-inactive-color: #53565a;
+  --swiper-pagination-bullet-size: 12px;
+}
+
+.dark {
+  --background: #1a1a1a;
+  --foreground: #f7f7f7;
+  --foreground-hero-overlay: rgba(26, 26, 26, 85%);
+  --primary: #0be490;
+  --primary-hover: #3df5ad;
+  --primary-content: #1a1a1a;
+  --primary-rgba: rgba(11, 228, 144, 0.33);
+  --secondary: #1370bb;
+  --bg-neutral-100: #2e2e2e;
+  --bg-neutral-200: #262626;
+  --bg-neutral-300: #212121;
+  --bg-neutral-400: #1a1a1a;
+  --bg-neutral-500: #121212;
+  --bg-neutral-600: #0d0d0d;
+  --text-neutral: #cdcdcd;
+  --text-negative: #1b1b1b;
+  --star-rating: #f5c518;
+  color-scheme: dark;
+
+    /* Swiper Variables */
+  --swiper-pagination-color: #00ffd1;
+  --swiper-pagination-bullet-inactive-color: #53565a;
+  --swiper-pagination-bullet-size: 12px;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background: var(--background);
+  font-family: "Poppins", sans-serif;
+  color: var(--foreground);
+}
+
+mark {
+  background-color: var(--primary);
+  color: var(--primary-content);
+}
+
+p {
+  @apply text-base font-normal leading-relaxed;
+}
+
+section {
+  @apply !py-32 px-6;
+}
+
+.container {
+  @apply max-w-7xl mx-auto text-center;
+}
+
+.radius-sm {
+  @apply rounded-lg;
+}
+
+.radius-md {
+  @apply rounded-xl;
+}
+
+.radius-full {
+  @apply rounded-full;
+}
+
+.default-gap {
+  @apply gap-6;
+}
+
+.default-primary-button {
+  @apply bg-[var(--primary)] text-neutral-950 font-semibold text-xl py-3 px-8 rounded-lg;
+}
+
+a:hover,
+a,
+button:hover,
+button {
+  cursor: pointer;
+}
+
+@layer utilities {
+  @keyframes pulse-glow {
+    0%,
+    99% {
+      box-shadow: 0 0 0 0 var(--primary-rgba);
+    }
+    60% {
+      box-shadow: 0 0 35px 10px var(--primary-rgba);
+    }
+  }
+
+  .glow-pulse {
+    animation: pulse-glow 1s infinite ease-out;
+  }
+}
